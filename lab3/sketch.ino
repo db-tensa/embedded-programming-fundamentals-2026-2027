@@ -3,7 +3,6 @@ const int TRIG = 5;
 const int ECHO = 17;
 const int LED = 33;
 
-// Порогові відстані та таймаут очікування відлуння
 const float ALERT_THRESHOLD_CM = 20.0f;
 const float SAFE_MAX_CM = 100.0f;
 const unsigned long PULSE_TIMEOUT_US = 30000UL;
