@@ -1,26 +1,19 @@
-// Визначення виводів ESP32
-const int TRIG = 5;
-const int ECHO = 17;
-const int LED = 33;
+// removed some lines for git  restore example;
 
-const float ALERT_THRESHOLD_CM = 20.0f;
-const float SAFE_MAX_CM = 100.0f;
+// Визначення виводів ESP32
+const int ECHO = 17;
+
 const unsigned long PULSE_TIMEOUT_US = 30000UL;
 
 void setup() {
   Serial.begin(115200);
 
   // Налаштування виводів датчика та індикації
-  pinMode(TRIG, OUTPUT); // Вихід формування імпульсу запуску
   pinMode(ECHO, INPUT);  // Вхід вимірювання тривалості відлуння
   pinMode(LED, OUTPUT);  // Вихід керування світлодіодом
-}
 
 void loop() {
-  // Вимірювання відстані: формування імпульсу тривалістю 10 мкс
-  digitalWrite(TRIG, LOW);
   delayMicroseconds(2);
-  digitalWrite(TRIG, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
 
@@ -31,7 +24,7 @@ void loop() {
   if (dur == 0) {
     // Керування індикацією: фіксований вимкнений стан за відсутності сигналу
     digitalWrite(LED, LOW);
-    Serial.println("Dist: N/A -> NO SIGNAL");
+    Serial.println("Just another text to see the example of git restore command");
     delay(250);
     return;
   }
